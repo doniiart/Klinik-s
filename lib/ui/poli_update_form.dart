@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import '../model/poli.dart';
 import 'poli_detail.dart';
 
@@ -28,7 +28,11 @@ class _PoliUpdateFormState extends State<PoliUpdateForm> {
       appBar: AppBar(title: const Text("Ubah Poli")),
       body: SingleChildScrollView(
         child: Column(
-          children: [_fieldNamaPoli(), const SizedBox(height: 20), _tombolSimpan()],
+          children: [
+            _fieldNamaPoli(),
+            const SizedBox(height: 20),
+            _tombolSimpan()
+          ],
         ),
       ),
     );

@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import '../model/poli.dart';
 import 'poli_detail.dart';
 
@@ -21,7 +21,11 @@ class _PoliFormState extends State<PoliForm> {
         child: Form(
           key: _formKey,
           child: Column(
-            children: [_fieldNamaPoli(), const SizedBox(height: 20), _tombolSimpan()],
+            children: [
+              _fieldNamaPoli(),
+              const SizedBox(height: 20),
+              _tombolSimpan()
+            ],
           ),
         ),
       ),

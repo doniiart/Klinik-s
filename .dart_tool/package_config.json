@@ -50,12 +50,6 @@
       "languageVersion": "3.4"
     },
     {
-      "name": "cupertino_ui",
-      "rootUri": "file:///C:/Users/hp/AppData/Local/Pub/Cache/hosted/pub.dev/cupertino_ui-1.1.7",
-      "packageUri": "lib/",
-      "languageVersion": "3.13"
-    },
-    {
       "name": "dio",
       "rootUri": "file:///C:/Users/hp/AppData/Local/Pub/Cache/hosted/pub.dev/dio-5.11.1",
       "packageUri": "lib/",
@@ -98,12 +92,6 @@
       "languageVersion": "3.1"
     },
     {
-      "name": "flutter_localizations",
-      "rootUri": "file:///C:/src/flutter/packages/flutter_localizations",
-      "packageUri": "lib/",
-      "languageVersion": "3.13"
-    },
-    {
       "name": "flutter_test",
       "rootUri": "file:///C:/src/flutter/packages/flutter_test",
       "packageUri": "lib/",
@@ -126,12 +114,6 @@
       "rootUri": "file:///C:/Users/hp/AppData/Local/Pub/Cache/hosted/pub.dev/http_parser-4.1.2",
       "packageUri": "lib/",
       "languageVersion": "3.4"
-    },
-    {
-      "name": "intl",
-      "rootUri": "file:///C:/Users/hp/AppData/Local/Pub/Cache/hosted/pub.dev/intl-0.20.3",
-      "packageUri": "lib/",
-      "languageVersion": "3.9"
     },
     {
       "name": "jni",
@@ -192,12 +174,6 @@
       "rootUri": "file:///C:/Users/hp/AppData/Local/Pub/Cache/hosted/pub.dev/material_color_utilities-0.13.0",
       "packageUri": "lib/",
       "languageVersion": "3.5"
-    },
-    {
-      "name": "material_ui",
-      "rootUri": "file:///C:/Users/hp/AppData/Local/Pub/Cache/hosted/pub.dev/material_ui-1.11.1",
-      "packageUri": "lib/",
-      "languageVersion": "3.13"
     },
     {
       "name": "meta",

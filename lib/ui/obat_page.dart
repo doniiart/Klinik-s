@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import '../model/obat.dart';
 import '../service/obat_service.dart';
 import '../widget/sidebar.dart';
