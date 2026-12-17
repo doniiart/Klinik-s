@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 
 final Dio dio = Dio(
   BaseOptions(
-    baseUrl: 'https://de6e2c47-9441-484e-b45f-484318d123b2.mock.pstmn.io/',
+    baseUrl: 'https://6b2382653f297a0c91523687.mockapi.io/',
     connectTimeout: const Duration(seconds: 10),
     receiveTimeout: const Duration(seconds: 10),
   ),

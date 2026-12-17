@@ -1,25 +1,33 @@
 import 'package:flutter/material.dart';
 import '../model/poli.dart';
+import '../service/poli_service.dart';
 import 'poli_detail.dart';
 
 class PoliUpdateForm extends StatefulWidget {
   final Poli poli;
 
   const PoliUpdateForm({super.key, required this.poli});
+
   @override
-  _PoliUpdateFormState createState() => _PoliUpdateFormState();
+  State<PoliUpdateForm> createState() => _PoliUpdateFormState();
 }
 
 class _PoliUpdateFormState extends State<PoliUpdateForm> {
-  final _formKey = GlobalKey<FormState>();
   final _namaPoliCtrl = TextEditingController();
 
-  @override
-  void iniState() {
-    super.initState();
+  Future<Poli> getData() async {
+    Poli data = await PoliService().getById(widget.poli.id.toString());
+    if (!mounted) return data;
     setState(() {
-      _namaPoliCtrl.text = widget.poli.namaPoli;
+      _namaPoliCtrl.text = data.namaPoli;
     });
+    return data;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    getData();
   }
 
   @override
@@ -31,28 +39,37 @@ class _PoliUpdateFormState extends State<PoliUpdateForm> {
           children: [
             _fieldNamaPoli(),
             const SizedBox(height: 20),
-            _tombolSimpan()
+            _tombolSimpan(),
           ],
         ),
       ),
     );
   }
 
-  _fieldNamaPoli() {
+  Widget _fieldNamaPoli() {
     return TextField(
       decoration: const InputDecoration(labelText: "Nama Poli"),
       controller: _namaPoliCtrl,
     );
   }
 
-  _tombolSimpan() {
+  Widget _tombolSimpan() {
     return ElevatedButton(
-        onPressed: () {
-          Poli poli = Poli(namaPoli: _namaPoliCtrl.text);
+      onPressed: () async {
+        Poli poli = Poli(namaPoli: _namaPoliCtrl.text);
+        String id = widget.poli.id.toString();
+        await PoliService().ubah(poli, id).then((value) {
+          if (!mounted) return;
           Navigator.pop(context);
-          Navigator.pushReplacement(context,
-              MaterialPageRoute(builder: (context) => PoliDetail(poli: poli)));
-        },
-        child: const Text("Simpan Perubahan"));
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+              builder: (context) => PoliDetail(poli: value),
+            ),
+          );
+        });
+      },
+      child: const Text("Simpan Perubahan"),
+    );
   }
 }

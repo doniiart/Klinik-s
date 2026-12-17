@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'poli_update_form.dart';
 import '../model/poli.dart';
+import '../service/poli_service.dart';
 import 'poli_page.dart';
+import 'poli_update_form.dart';
 
 class PoliDetail extends StatefulWidget {
   final Poli poli;
@@ -13,71 +14,121 @@ class PoliDetail extends StatefulWidget {
 }
 
 class _PoliDetailState extends State<PoliDetail> {
-  @override
+  Stream<Poli> getData() async* {
+    Poli data = await PoliService().getById(widget.poli.id.toString());
+    yield data;
+  }
 
-  // Code By : DONI ARIANTO Pertemuan 5
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text("Detail Poli")),
-      body: Column(
-        children: [
-          const SizedBox(height: 20),
-          Text(
-            "Nama Poli: ${widget.poli.namaPoli}",
-            style: const TextStyle(fontSize: 20),
-          ),
-          const SizedBox(height: 20),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      body: StreamBuilder<Poli>(
+        stream: getData(),
+        builder: (context, AsyncSnapshot<Poli> snapshot) {
+          if (snapshot.hasError) {
+            return Center(child: Text(snapshot.error.toString()));
+          }
+          if (snapshot.connectionState != ConnectionState.done) {
+            return const Center(
+              child: CircularProgressIndicator(),
+            );
+          }
+          if (!snapshot.hasData &&
+              snapshot.connectionState == ConnectionState.done) {
+            return const Center(child: Text('Data Tidak Ditemukan'));
+          }
+          return Column(
             children: [
-              _tombolUbah(),
-              _tombolHapus(),
+              const SizedBox(height: 20),
+              Text(
+                "Nama Poli: ${snapshot.data!.namaPoli}",
+                style: const TextStyle(fontSize: 20),
+              ),
+              const SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [_tombolUbah(), _tombolHapus()],
+              ),
             ],
-          )
-        ],
+          );
+        },
       ),
     );
   }
 
-  _tombolUbah() {
-    return ElevatedButton(
-        onPressed: () {
-          Navigator.push(
-              context,
-              MaterialPageRoute(
-                  builder: (context) => PoliUpdateForm(poli: widget.poli)));
-        },
-        style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
-        child: const Text("Ubah"));
+  Widget _tombolUbah() {
+    return StreamBuilder<Poli>(
+      stream: getData(),
+      builder: (context, AsyncSnapshot<Poli> snapshot) => ElevatedButton(
+        onPressed: snapshot.hasData
+            ? () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => PoliUpdateForm(poli: snapshot.data!),
+                  ),
+                );
+              }
+            : null,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Colors.green,
+          foregroundColor: Colors.white,
+        ),
+        child: const Text("Ubah"),
+      ),
+    );
   }
 
-  _tombolHapus() {
+  Widget _tombolHapus() {
     return ElevatedButton(
       onPressed: () {
         AlertDialog alertDialog = AlertDialog(
           content: const Text("Yakin ingin menghapus data ini?"),
           actions: [
-            ElevatedButton(
-              onPressed: () {
-                Navigator.pop(context);
-                Navigator.pushReplacement(context,
-                    MaterialPageRoute(builder: (context) => const PoliPage()));
-              },
-              style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
-              child: const Text("Ya"),
+            StreamBuilder<Poli>(
+              stream: getData(),
+              builder: (context, AsyncSnapshot<Poli> snapshot) =>
+                  ElevatedButton(
+                onPressed: snapshot.hasData
+                    ? () async {
+                        await PoliService().hapus(snapshot.data!).then((value) {
+                          if (!context.mounted) return;
+                          Navigator.pop(context);
+                          Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const PoliPage(),
+                            ),
+                          );
+                        });
+                      }
+                    : null,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.red,
+                  foregroundColor: Colors.white,
+                ),
+                child: const Text("YA"),
+              ),
             ),
             ElevatedButton(
               onPressed: () {
                 Navigator.pop(context);
               },
-              style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
-              child: Text("Tidak"),
-            )
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.green,
+                foregroundColor: Colors.white,
+              ),
+              child: const Text("Tidak"),
+            ),
           ],
         );
         showDialog(context: context, builder: (context) => alertDialog);
       },
-      style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+      style: ElevatedButton.styleFrom(
+        backgroundColor: Colors.red,
+        foregroundColor: Colors.white,
+      ),
       child: const Text("Hapus"),
     );
   }

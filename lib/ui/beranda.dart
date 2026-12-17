@@ -3,6 +3,7 @@ import '../service/dokter_service.dart';
 import '../service/jadwal_service.dart';
 import '../service/obat_service.dart';
 import '../widget/sidebar.dart';
+import '../service/poli_service.dart';
 import 'dokter_page.dart';
 import 'jadwal_page.dart';
 import 'obat_page.dart';
@@ -16,6 +17,7 @@ class Beranda extends StatefulWidget {
 }
 
 class _BerandaState extends State<Beranda> {
+  int _jumlahPoli = 0;
   int _jumlahDokter = 0;
   int _jumlahObat = 0;
   int _jumlahJadwal = 0;
@@ -29,6 +31,16 @@ class _BerandaState extends State<Beranda> {
 
   Future<void> _loadRingkasan() async {
     setState(() => _isLoading = true);
+    try {
+      final listPoli = await PoliService().listData();
+      if (mounted) {
+        setState(() => _jumlahPoli = listPoli.length);
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() => _jumlahPoli = 0);
+      }
+    }
     try {
       final results = await Future.wait([
         DokterService().listData(),
@@ -192,7 +204,7 @@ class _BerandaState extends State<Beranda> {
                       children: [
                         _buildStatCard(
                           title: "Layanan Poli",
-                          count: "4",
+                          count: _isLoading ? "..." : "$_jumlahPoli",
                           icon: Icons.local_hospital_rounded,
                           color: Colors.teal,
                           onTap: () => _bukaHalaman(const PoliPage()),
