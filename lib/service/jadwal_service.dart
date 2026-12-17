@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'package:dio/dio.dart';
-import '../helpers/api_client.dart';
 import '../model/dokter.dart';
 import '../model/jadwal.dart';
 
@@ -8,9 +7,17 @@ class JadwalService {
   static List<Jadwal>? _cacheJadwal;
   static final List<Jadwal> _jadwalTambahan = [];
 
+  static final Dio _dio = Dio(
+    BaseOptions(
+      baseUrl: 'https://de6e2c47-9441-484e-b45f-484318d123b2.mock.pstmn.io/',
+      connectTimeout: const Duration(seconds: 10),
+      receiveTimeout: const Duration(seconds: 10),
+    ),
+  );
+
   Future<List<Jadwal>> listData() async {
     if (_cacheJadwal == null) {
-      final Response response = await ApiClient().get('jadwal');
+      final Response response = await _dio.get('jadwal');
       final List data = response.data is String
           ? jsonDecode(response.data)
           : response.data as List;

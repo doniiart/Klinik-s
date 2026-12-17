@@ -22,20 +22,22 @@ class DokterService {
 
   Future<Dokter> simpan(Dokter dokter) async {
     var data = dokter.toJson();
-    await ApiClient().post('dokter', data);
-    dokter.id ??= DateTime.now().millisecondsSinceEpoch.toString();
+    final Response response = await ApiClient().post('dokter', data);
+    final rawData =
+        response.data is String ? jsonDecode(response.data) : response.data;
+    final Dokter result = Dokter.fromJson(rawData);
 
-    _cacheDokter?.add(dokter);
+    _cacheDokter?.add(result);
     JadwalService.tambahJadwalOtomatis(
       Jadwal(
-        id: dokter.id,
-        namaDokter: dokter.namaDokter,
-        namaPoli: dokter.spesialis,
+        id: result.id,
+        namaDokter: result.namaDokter,
+        namaPoli: result.spesialis,
         hari: "Senin - Jumat",
         jamPraktik: "08:00 - 14:00",
       ),
     );
-    return dokter;
+    return result;
   }
 
   Future<Dokter> ubah(Dokter dokter, String id) async {
